@@ -1,0 +1,3 @@
+[submodule "external/portable-glapd"]
+	path = external/portable-glapd
+	url = https://github.com/GLAPDx/portable-glapd.git

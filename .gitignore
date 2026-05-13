@@ -7,6 +7,14 @@ node_modules
 .wrangler
 /.svelte-kit
 /build
+/cmake-builds
+
+# CMake outputs
+/static/portable-glapd*.js
+/static/portable-glapd*.wasm
+
+# Rendered template
+/static/worker.js
 
 # OS
 .DS_Store

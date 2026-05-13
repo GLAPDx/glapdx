@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+html {
+    scrollbar-gutter: stable;
+}
+
+@theme {
+    --color-logo-bg: #0a0e17;
+    --color-logo-text: #e2e8f0;
+}
+
+/* Fix Tailwind's bad defaults for <dialog> */
+
+dialog[open] {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    width: 80rem !important;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
