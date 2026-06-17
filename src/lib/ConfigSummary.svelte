@@ -63,11 +63,11 @@
         {/if}
     </dd>
 
-    {@render row('Mismatches in background (max)')}
+    {@render row('Mismatches in background (min)')}
     <dd>
         {#if cfg.maxNumMismatchesInBackground !== GLAPD_DEFAULTS.maxNumMismatchesInBackground}{@render b(
-                cfg.maxNumMismatchesInBackground,
-            )}{:else}{cfg.maxNumMismatchesInBackground}{/if}
+                cfg.maxNumMismatchesInBackground! + 1,
+            )}{:else}{cfg.maxNumMismatchesInBackground + 1}{/if}
     </dd>
 
     {@render section('Options')}
