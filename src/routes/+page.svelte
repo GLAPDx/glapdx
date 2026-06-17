@@ -24,7 +24,7 @@
 
     function handleConfirmed() {
         currentPage = 'output';
-        runGlapd(glapdConfiguration).catch(e => {
+        runGlapd(glapdConfiguration as GlapdConfiguration).catch(e => {
             glapdStatus.error = e instanceof Error ? e.message : String(e);
         });
     }

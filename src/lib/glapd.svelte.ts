@@ -1,5 +1,5 @@
 import { releaseWakeLock, requestWakeLock } from './sleep.svelte';
-import type { LAMPPrimerSet } from './types';
+import type { GlapdConfiguration, LAMPPrimerSet } from './types';
 
 export interface GlapdStatus {
     isWorkerReady: boolean;
@@ -52,7 +52,7 @@ export function init() {
     worker = createWorker();
 }
 
-export default async function runGlapd(cfg: unknown) {
+export default async function runGlapd(cfg: GlapdConfiguration) {
     if (worker === undefined || !status.isWorkerReady) throw new Error('Worker not ready');
 
     Object.assign(status, createRunStatus());

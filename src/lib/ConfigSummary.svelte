@@ -4,11 +4,7 @@
 
     let { cfg }: { cfg: Partial<GlapdConfiguration> } = $props();
 
-    let automaticBackgroundCount = $derived(
-        cfg.backgroundMode === 'automatic' && cfg.indexGenomes != null && cfg.targetGenomes != null
-            ? cfg.indexGenomes.length - cfg.targetGenomes.length
-            : null,
-    );
+    let refSequence = $derived(cfg.targetGenomes?.at(cfg.refName?)?.sequence);
 </script>
 
 {#snippet b(value: unknown)}
@@ -30,24 +26,20 @@
 <dl class="sm:grid sm:grid-cols-[auto_1fr] sm:gap-x-6 sm:gap-y-1.5">
     {@render section('Target')}
 
-    {@render row('Index')}
+    {@render row('File')}
     <dd class="flex items-baseline gap-2">
-        <span>{cfg.indexFileName}</span>
-        {@render muted(`${cfg.indexGenomes?.length} genomes`)}
+        <span>{cfg.targetFileName}</span>
+        {#if cfg.targetGenomes}
+            {@render muted(`${cfg.targetGenomes.length} genome${cfg.targetGenomes.length === 1 ? '' : 's'}`)}
+        {/if}
     </dd>
 
     {@render row('Reference')}
     <dd class="flex items-baseline gap-2">
-        <span>{cfg.refFileName}</span>
-        {#if cfg.refGenome}
-            {@render muted(`${cfg.refGenome.name} (${cfg.refGenome.sequence.length.toLocaleString()} bp)`)}
+        {#if cfg.refName}
+            <span>{cfg.refName}</span>
+            {@render muted(`${refSequence?.length.toLocaleString()} bp`)}
         {/if}
-    </dd>
-
-    {@render row('Targets')}
-    <dd class="flex items-baseline gap-2">
-        <span>{cfg.targetListFileName}</span>
-        {@render muted(`${cfg.targetGenomes?.length} genomes`)}
     </dd>
 
     {@render row('Mismatches in target (max)')}
@@ -61,16 +53,13 @@
 
     {@render row('Source')}
     <dd class="flex items-baseline gap-2">
-        {#if cfg.backgroundMode === 'automatic'}
-            Automatic
-            {#if automaticBackgroundCount !== null}
-                {@render muted(`${automaticBackgroundCount} genomes`)}
+        {#if cfg.backgroundFileName}
+            <span>{cfg.backgroundFileName}</span>
+            {#if cfg.backgroundGenomes}
+                {@render muted(`${cfg.backgroundGenomes.length} genome${cfg.backgroundGenomes.length === 1 ? '' : 's'}`)}
             {/if}
-        {:else if cfg.backgroundMode === 'fromFile'}
-            {@render b(cfg.backgroundListFileName)}
-            {@render muted(`${cfg.backgroundGenomes?.length} genomes`)}
-        {:else if cfg.backgroundMode === 'none'}
-            {@render b('None')}
+        {:else}
+            None
         {/if}
     </dd>
 

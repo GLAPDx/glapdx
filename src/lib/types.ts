@@ -15,19 +15,13 @@ export interface LAMPPrimerSet {
 }
 
 export interface GlapdConfiguration {
-    indexFileName: string;
-    indexFileContents: string;
-    indexGenomes: Genome[] | null;
-    refFileName: string;
-    refFileContents: string;
-    refGenome: Genome | undefined;
-    targetListFileName: string;
-    targetListFileContents: string;
+    targetFileName: string;
+    targetFileContents: string;
     targetGenomes: Genome[] | null;
+    refName: string;
     maxNumMismatchesInTarget: number;
-    backgroundMode: 'automatic' | 'fromFile' | 'none';
-    backgroundListFileName: string | undefined;
-    backgroundListFileContents: string;
+    backgroundFileName: string | undefined;
+    backgroundFileContents: string;
     backgroundGenomes: Genome[] | null;
     maxNumMismatchesInBackground: number;
     includeLoopPrimers: boolean;
