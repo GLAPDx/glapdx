@@ -23,10 +23,11 @@
 
         <div class="space-y-4">
             <div class="rounded-sm border border-slate-200 p-3">
-                <h4 class="mb-1 font-semibold">Index file</h4>
+                <h4 class="mb-1 font-semibold">Target Genomes</h4>
                 <p class="text-sm text-slate-700">
-                    The complete genome database. Must contain the <strong>names and full sequences</strong>
-                    of all genomes relevant to the analysis - both targets and background.
+                    All genomes to amplify. Must contain <strong>names and full sequences</strong> for every target
+                    genome, including the reference genome. The reference genome is then selected from a dropdown and
+                    defaults to the first genome in the file.
                 </p>
                 <pre class="mt-2 rounded-sm bg-slate-50 p-2 text-xs">&gt;Genome_A
 ACGTACGT...
@@ -35,29 +36,10 @@ TTGCTTGC...</pre>
             </div>
 
             <div class="rounded-sm border border-slate-200 p-3">
-                <h4 class="mb-1 font-semibold">Reference genome</h4>
+                <h4 class="mb-1 font-semibold">Background Genomes (optional)</h4>
                 <p class="text-sm text-slate-700">
-                    One of the target genomes. Must contain <strong>exactly one name and its full sequence</strong>.
-                    GLAPDx uses this genome to anchor the primer search region.
-                </p>
-            </div>
-
-            <div class="rounded-sm border border-slate-200 p-3">
-                <h4 class="mb-1 font-semibold">Target genomes</h4>
-                <p class="text-sm text-slate-700">
-                    The other genomes to be amplified. This file contains <strong>names only</strong> (no sequences). All
-                    names must match entries in the index file.
-                </p>
-                <pre class="mt-2 rounded-sm bg-slate-50 p-2 text-xs">&gt;Genome_C
-&gt;Genome_D</pre>
-            </div>
-
-            <div class="rounded-sm border border-slate-200 p-3">
-                <h4 class="mb-1 font-semibold">Background genomes (optional)</h4>
-                <p class="text-sm text-slate-700">
-                    Genomes that must <strong>not</strong> be amplified. Same format as Target genomes (names only).
-                    When set to <em>Automatic</em>, GLAPDx uses all index genomes that are not in the target set. When
-                    set to <em>None</em>, no specificity check is performed.
+                    Genomes that must <strong>not</strong> be amplified. Must contain <strong>names and full
+                    sequences</strong>. Must not overlap with the target genomes. Leave empty for no background check.
                 </p>
             </div>
         </div>
@@ -67,18 +49,18 @@ TTGCTTGC...</pre>
         <h3 class="mb-2 text-xl font-semibold">Parameters</h3>
         <dl class="space-y-3">
             <div>
-                <dt class="font-semibold">Maximum mismatches in target</dt>
+                <dt class="font-semibold">Maximum allowed mismatches against target</dt>
                 <dd class="mt-0.5 text-sm text-slate-700">
                     How many mismatches are allowed when checking if a primer binds to a target genome. Higher values
                     improve sensitivity (primers work on more diverse targets) but may reduce specificity. Default: {GLAPD_DEFAULTS.maxNumMismatchesInTarget}.
                 </dd>
             </div>
             <div>
-                <dt class="font-semibold">Maximum mismatches in background</dt>
+                <dt class="font-semibold">Minimum required mismatches against background</dt>
                 <dd class="mt-0.5 text-sm text-slate-700">
-                    How many mismatches are allowed when checking if a primer binds to a background genome. Higher
-                    values make specificity checks stricter (rejecting primers that partially match background).
-                    Default: {GLAPD_DEFAULTS.maxNumMismatchesInBackground}.
+                    The minimum number of mismatches a primer must have against a background genome to be considered
+                    non-amplifying. Higher values yield more specific primer sets but accept fewer candidates.
+                    Default: {GLAPD_DEFAULTS.maxNumMismatchesInBackground + 1}.
                 </dd>
             </div>
             <div>
@@ -153,7 +135,7 @@ TTGCTTGC...</pre>
     <section>
         <h3 class="mb-2 text-xl font-semibold">Tips</h3>
         <ul class="list-disc space-y-2 pl-5 text-sm text-slate-700">
-            <li>All genome names in the reference and target files must exactly match names in the index file.</li>
+            <li>Genome names in the background file must not overlap with names in the target genomes file.</li>
             <li>If no primers are found, try increasing the mismatch thresholds.</li>
             <li>Results and the full workspace (intermediate files, logs) can be saved after the run completes.</li>
         </ul>
