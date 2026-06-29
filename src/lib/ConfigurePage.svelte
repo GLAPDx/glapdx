@@ -123,7 +123,7 @@
     <InlineHoverHelp
         >Genomes that must not be amplified. Must contain names and full sequences. Must not overlap with the target
         genomes. Optional — leave empty for no background.</InlineHoverHelp
-    >Background Genomes
+    >Background Genomes (optional)
 {/snippet}
 
 <div>
@@ -206,34 +206,36 @@
         />
     </div>
 
-    <div class="mt-3">
-        <label>
-            <span class="inline-flex items-center"
-                ><InlineHoverHelp
-                    >The minimum number of mismatches at which a single primer is assumed unable to amplify a background
-                    genome. Higher values yield more specific LAMP primer sets, at the cost of accepting fewer
-                    candidates.</InlineHoverHelp
-                >Minimum required mismatches against background</span
-            >
-            <div>
-                <select
-                    bind:value={maxNumMismatchesInBackground}
-                    onchange={() => {
-                        if (maxNumMismatchesInBackground < maxNumMismatchesInTarget) {
-                            maxNumMismatchesInTarget = maxNumMismatchesInBackground;
-                        }
-                    }}
-                    class="w-full rounded-sm border border-slate-300 p-2 hover:border-slate-500"
+    {#if backgroundFile}
+        <div class="mt-3">
+            <label>
+                <span class="inline-flex items-center"
+                    ><InlineHoverHelp
+                        >The minimum number of mismatches at which a single primer is assumed unable to amplify a
+                        background genome. Higher values yield more specific LAMP primer sets, at the cost of accepting
+                        fewer candidates.</InlineHoverHelp
+                    >Minimum required mismatches against background</span
                 >
-                    {#each [0, 1, 2, 3] as n (n)}
-                        <option value={n}
-                            >{n + 1}{n === GLAPD_DEFAULTS.maxNumMismatchesInBackground ? ' (default)' : ''}</option
-                        >
-                    {/each}
-                </select>
-            </div>
-        </label>
-    </div>
+                <div>
+                    <select
+                        bind:value={maxNumMismatchesInBackground}
+                        onchange={() => {
+                            if (maxNumMismatchesInBackground < maxNumMismatchesInTarget) {
+                                maxNumMismatchesInTarget = maxNumMismatchesInBackground;
+                            }
+                        }}
+                        class="w-full rounded-sm border border-slate-300 p-2 hover:border-slate-500"
+                    >
+                        {#each [0, 1, 2, 3] as n (n)}
+                            <option value={n}
+                                >{n + 1}{n === GLAPD_DEFAULTS.maxNumMismatchesInBackground ? ' (default)' : ''}</option
+                            >
+                        {/each}
+                    </select>
+                </div>
+            </label>
+        </div>
+    {/if}
 </div>
 
 <div class="mt-5">
