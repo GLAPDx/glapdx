@@ -56,7 +56,9 @@
         {#if cfg.backgroundFileName}
             <span>{cfg.backgroundFileName}</span>
             {#if cfg.backgroundGenomes}
-                {@render muted(`${cfg.backgroundGenomes.length} genome${cfg.backgroundGenomes.length === 1 ? '' : 's'}`)}
+                {@render muted(
+                    `${cfg.backgroundGenomes.length} genome${cfg.backgroundGenomes.length === 1 ? '' : 's'}`,
+                )}
             {/if}
         {:else}
             None

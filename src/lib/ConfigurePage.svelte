@@ -93,7 +93,9 @@
 
     function handleConfirmClick() {
         targetErrors = toErrors(validateTargetFile(targetFile, targetFileContents || null, targetGenomes));
-        backgroundErrors = toErrors(validateBackgroundFile(backgroundFile, backgroundFileContents || null, backgroundGenomes));
+        backgroundErrors = toErrors(
+            validateBackgroundFile(backgroundFile, backgroundFileContents || null, backgroundGenomes),
+        );
 
         if (targetErrors.length > 0 || backgroundErrors.length > 0) return;
 

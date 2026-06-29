@@ -25,9 +25,9 @@
             <div class="rounded-sm border border-slate-200 p-3">
                 <h4 class="mb-1 font-semibold">Target Genomes</h4>
                 <p class="text-sm text-slate-700">
-                    All genomes to amplify. Must contain <strong>names and full sequences</strong> for every target
-                    genome, including the reference genome. The reference genome is then selected from a dropdown and
-                    defaults to the first genome in the file.
+                    All genomes to amplify. Must contain <strong>names and full sequences</strong> for every target genome,
+                    including the reference genome. The reference genome is then selected from a dropdown and defaults to
+                    the first genome in the file.
                 </p>
                 <pre class="mt-2 rounded-sm bg-slate-50 p-2 text-xs">&gt;Genome_A
 ACGTACGT...
@@ -38,8 +38,9 @@ TTGCTTGC...</pre>
             <div class="rounded-sm border border-slate-200 p-3">
                 <h4 class="mb-1 font-semibold">Background Genomes (optional)</h4>
                 <p class="text-sm text-slate-700">
-                    Genomes that must <strong>not</strong> be amplified. Must contain <strong>names and full
-                    sequences</strong>. Must not overlap with the target genomes. Leave empty for no background check.
+                    Genomes that must <strong>not</strong> be amplified. Must contain
+                    <strong>names and full sequences</strong>. Must not overlap with the target genomes. Leave empty for
+                    no background check.
                 </p>
             </div>
         </div>
@@ -59,8 +60,8 @@ TTGCTTGC...</pre>
                 <dt class="font-semibold">Minimum required mismatches against background</dt>
                 <dd class="mt-0.5 text-sm text-slate-700">
                     The minimum number of mismatches a primer must have against a background genome to be considered
-                    non-amplifying. Higher values yield more specific primer sets but accept fewer candidates.
-                    Default: {GLAPD_DEFAULTS.maxNumMismatchesInBackground + 1}.
+                    non-amplifying. Higher values yield more specific primer sets but accept fewer candidates. Default: {GLAPD_DEFAULTS.maxNumMismatchesInBackground +
+                        1}.
                 </dd>
             </div>
             <div>
