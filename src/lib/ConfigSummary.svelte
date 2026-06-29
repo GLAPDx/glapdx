@@ -4,7 +4,7 @@
 
     let { cfg }: { cfg: Partial<GlapdConfiguration> } = $props();
 
-    let refSequence = $derived(cfg.targetGenomes?.at(cfg.refName?)?.sequence);
+    let refSequence = $derived(cfg.targetGenomes?.find(g => g.name === cfg.refName)?.sequence);
 </script>
 
 {#snippet b(value: unknown)}
