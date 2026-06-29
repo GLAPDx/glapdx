@@ -174,6 +174,11 @@
             <div>
                 <select
                     bind:value={maxNumMismatchesInTarget}
+                    onchange={() => {
+                        if (maxNumMismatchesInTarget > maxNumMismatchesInBackground) {
+                            maxNumMismatchesInBackground = maxNumMismatchesInTarget;
+                        }
+                    }}
                     class="w-full rounded-sm border border-slate-300 p-2 hover:border-slate-500"
                 >
                     {#each [0, 1, 2, 3] as n (n)}
@@ -213,6 +218,11 @@
             <div>
                 <select
                     bind:value={maxNumMismatchesInBackground}
+                    onchange={() => {
+                        if (maxNumMismatchesInBackground < maxNumMismatchesInTarget) {
+                            maxNumMismatchesInTarget = maxNumMismatchesInBackground;
+                        }
+                    }}
                     class="w-full rounded-sm border border-slate-300 p-2 hover:border-slate-500"
                 >
                     {#each [0, 1, 2, 3] as n (n)}
