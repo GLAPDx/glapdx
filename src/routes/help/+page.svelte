@@ -1,5 +1,6 @@
 <script lang="ts">
     import { GLAPD_DEFAULTS } from '$lib/defaults';
+    import { resolve } from '$app/paths';
 </script>
 
 <h2 class="mb-4 pt-3 text-2xl">Help</h2>
@@ -11,6 +12,38 @@
             GLAPDx is a tool for designing <strong>LAMP</strong> (Loop-mediated isothermal AMPlification) primer sets. It
             finds primers that amplify a set of target genomes while avoiding amplification of background genomes.
         </p>
+    </section>
+
+    <section>
+        <h3 class="mb-2 text-xl font-semibold">Quick start</h3>
+        <ol class="list-decimal space-y-2 pl-5 text-sm">
+            <li>
+                Download the example
+                <a href={resolve('/help/example/target.fasta')} download class="underline hover:text-slate-800"
+                    >target genomes</a
+                >
+                and the
+                <a href={resolve('/help/example/background.fasta')} download class="underline hover:text-slate-800"
+                    >background genomes</a
+                >.
+            </li>
+            <li>
+                <a href={resolve('/')} class="underline hover:text-slate-800">Open GLAPDx</a> and upload
+                <em>target.fasta</em>
+                in the
+                <em>Target Genomes</em> field.
+            </li>
+            <li>Set <em>Maximum allowed mismatches against target</em> to 3.</li>
+            <li>Upload <em>background.fasta</em> file in the <em>Background Genomes</em> field.</li>
+            <li>
+                Leave the other parameters at their defaults and click <strong>Next</strong>. You can rceview the
+                parameters.
+            </li>
+            <li>
+                Click <strong>Run</strong> to start the analysis. The first primer set should appear after about 15 minutes,
+                but the exact timing depends on the hardware.
+            </li>
+        </ol>
     </section>
 
     <section>
