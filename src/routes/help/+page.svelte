@@ -9,7 +9,7 @@
     <section>
         <h3 class="mb-2 text-xl font-semibold">What is GLAPDx?</h3>
         <p>
-            GLAPDx is a tool for designing <strong>LAMP</strong> (Loop-mediated isothermal AMPlification) primer sets. It
+            GLAPDx is a tool for designing <strong>LAMP</strong> (Loop-mediated isothermal amplification) primer sets. It
             finds primers that amplify a set of target genomes while avoiding amplification of background genomes.
         </p>
     </section>
