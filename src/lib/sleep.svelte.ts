@@ -2,7 +2,7 @@ let wakeLock: WakeLockSentinel | null = null;
 let lockCount = 0;
 
 export function canPreventSleep() {
-    return 'wakeLock' in navigator;
+    return 'wakeLock' in navigator && navigator.wakeLock != null;
 }
 
 export const sleepState = $state({
@@ -10,6 +10,7 @@ export const sleepState = $state({
 });
 
 export async function requestWakeLock() {
+    if (!canPreventSleep()) return;
     lockCount++;
     if (wakeLock !== null) return;
     try {
