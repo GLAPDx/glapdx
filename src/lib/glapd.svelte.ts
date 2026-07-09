@@ -64,12 +64,23 @@ export default async function runGlapd(cfg: GlapdConfiguration) {
     worker.postMessage(cfg);
 }
 
+function isOutOfMemoryError(event: ErrorEvent): boolean {
+    const messages = [event.message, event.error instanceof Error ? event.error.message : ''];
+    const combined = messages.join(' ').toLowerCase();
+    return /\bout of memory\b|aborted\(oom\)|cannot allocate|could not allocate|cannot enlarge memory/.test(
+        combined,
+    );
+}
+
 function createWorker(): Worker {
     const w = new Worker('worker.js');
 
-    w.onerror = () => {
+    w.onerror = event => {
+        console.error('Worker error:', event.message, event.error);
         status.isRunning = false;
-        status.error = 'An unexpected worker error occurred.';
+        status.error = isOutOfMemoryError(event)
+            ? 'The analysis ran out of memory before it could finish. If you are using a 32-bit browser, please try again with a 64-bit browser.'
+            : 'An unexpected worker error occurred.';
         releaseWakeLock();
     };
 
