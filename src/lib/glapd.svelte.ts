@@ -67,9 +67,7 @@ export default async function runGlapd(cfg: GlapdConfiguration) {
 function isOutOfMemoryError(event: ErrorEvent): boolean {
     const messages = [event.message, event.error instanceof Error ? event.error.message : ''];
     const combined = messages.join(' ').toLowerCase();
-    return /\bout of memory\b|aborted\(oom\)|cannot allocate|could not allocate|cannot enlarge memory/.test(
-        combined,
-    );
+    return /\bout of memory\b|aborted\(oom\)|cannot allocate|could not allocate|cannot enlarge memory/.test(combined);
 }
 
 function createWorker(): Worker {
