@@ -25,7 +25,7 @@
                 and the
                 <a href={resolve('/help/example/background.fasta')} download class="underline hover:text-slate-800"
                     >background genomes</a
-                >.
+                > for the design of chikungunya virus (CHIKV) RT-LAMP assays.
             </li>
             <li>
                 <a href={resolve('/')} class="underline hover:text-slate-800">Open GLAPDx</a> and upload
@@ -36,12 +36,12 @@
             <li>Set <em>Maximum allowed mismatches against target</em> to 3.</li>
             <li>Upload <em>background.fasta</em> file in the <em>Background Genomes</em> field.</li>
             <li>
-                Leave the other parameters at their defaults and click <strong>Next</strong>. You can rceview the
+                Leave the other parameters at their defaults and click <strong>Next</strong>. You can review the
                 parameters.
             </li>
             <li>
                 Click <strong>Run</strong> to start the analysis. The first primer set should appear after about 15 minutes,
-                but the exact timing depends on the hardware.
+                but the exact timing depends on your hardware.
             </li>
         </ol>
     </section>
@@ -58,14 +58,16 @@
             <div class="rounded-sm border border-slate-200 p-3">
                 <h4 class="mb-1 font-semibold">Target Genomes</h4>
                 <p class="text-sm text-slate-700">
-                    All genomes to amplify. Must contain <strong>names and full sequences</strong> for every target genome,
-                    including the reference genome. The reference genome is then selected from a dropdown and defaults to
-                    the first genome in the file.
+                    All genomes to amplify. Must contain <strong>names and full sequences</strong> for every target genome.
                 </p>
                 <pre class="mt-2 rounded-sm bg-slate-50 p-2 text-xs">&gt;Genome_A
 ACGTACGT...
 &gt;Genome_B
 TTGCTTGC...</pre>
+                <p class="text-sm text-slate-700">
+                    The <em>reference genome</em> can be selected from the list of target genomes. It is used to find candidate
+                    primer regions. By default, the first target genome is selected.
+                </p>
             </div>
 
             <div class="rounded-sm border border-slate-200 p-3">
@@ -100,10 +102,9 @@ TTGCTTGC...</pre>
             <div>
                 <dt class="font-semibold">Include loop primers</dt>
                 <dd class="mt-0.5 text-sm text-slate-700">
-                    When enabled, GLAPDx designs LF and LB loop primers in addition to the six core LAMP primers. Loop
-                    primers accelerate the reaction and are recommended for most applications. Default: {GLAPD_DEFAULTS.includeLoopPrimers
-                        ? 'Yes'
-                        : 'No'}.
+                    When enabled, GLAPDx designs LF and LB loop primers in addition to the core LAMP primers (F1c/B1c,
+                    F2/B2, F3/B3). Loop primers accelerate the reaction and are recommended for most applications.
+                    Default: {GLAPD_DEFAULTS.includeLoopPrimers ? 'Yes' : 'No'}.
                 </dd>
             </div>
             <div>

@@ -117,14 +117,14 @@
 
 {#snippet targetFileLabel()}
     <InlineHoverHelp
-        >All genomes to amplify. Must contain names and full sequences for every target genome, including the reference.</InlineHoverHelp
+        >All genomes to amplify. Must contain names and full sequences for every target genome in FASTA format.</InlineHoverHelp
     >Target Genomes
 {/snippet}
 
 {#snippet backgroundFileLabel()}
     <InlineHoverHelp
-        >Genomes that must not be amplified. Must contain names and full sequences. Must not overlap with the target
-        genomes. Optional — leave empty for no background.</InlineHoverHelp
+        >Genomes that must not be amplified. Must contain names and full sequences in FASTA format. Must not overlap
+        with the target genomes. Optional — leave empty for no background.</InlineHoverHelp
     >Background Genomes (optional)
 {/snippet}
 
