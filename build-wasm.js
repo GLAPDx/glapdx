@@ -12,14 +12,29 @@ try {
     const sourceDir = 'external/portable-glapd';
     const buildDir = 'cmake-builds/portable-glapd';
 
-    // 1. Extract Git info
-    // We set the filename based on the Git commit ID to avoid caching issues.
-    const commitHash = execSync('git rev-parse --short HEAD', { cwd: sourceDir }).toString().trim();
-    const isDirty = execSync('git status --porcelain', { cwd: sourceDir }).toString().trim().length > 0;
+    // 1. Derive a version tag for the output basename to avoid browser caching issues.
+    // Prefer the git commit ID, but fall back to a timestamp when the source was
+    // exported outside of git (e.g. from a tarball).
+    let versionTag;
+    try {
+        const commitHash = execSync('git rev-parse --short HEAD', {
+            cwd: sourceDir,
+            stdio: ['ignore', 'pipe', 'ignore']
+        })
+            .toString()
+            .trim();
+        const isDirty =
+            execSync('git status --porcelain', { cwd: sourceDir, stdio: ['ignore', 'pipe', 'ignore'] })
+                .toString()
+                .trim().length > 0;
+        versionTag = `${commitHash}${isDirty ? '-dirty' : ''}`;
+        console.log(`Building WASM (Commit: ${commitHash}, Dirty: ${isDirty})`);
+    } catch {
+        versionTag = `nogit-${Date.now()}`;
+        console.log(`Building WASM (no git info available, using ${versionTag})`);
+    }
 
-    console.log(`Building WASM (Commit: ${commitHash}, Dirty: ${isDirty})`);
-
-    const outputBasename = `portable-glapd-${commitHash}${isDirty ? '-dirty' : ''}`;
+    const outputBasename = `portable-glapd-${versionTag}`;
 
     // 2. Prepare Build Directory
     if (!fs.existsSync(buildDir)) fs.mkdirSync(buildDir, { recursive: true });
