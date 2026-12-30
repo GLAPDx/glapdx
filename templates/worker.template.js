@@ -38,7 +38,7 @@ Module.onRuntimeInitialized = () => {
 
         // Prepare inputs
 
-        if (!FS.analyzePath('inputs').exists) FS.mkdir('inputs');
+        FS.mkdirTree('inputs'); // does not fail if the directory already exists (second run)
         FS.writeFile('inputs/target_full.fa', targetFileContents);
         if (backgroundFileContents) FS.writeFile('inputs/background_full.fa', backgroundFileContents);
 
