@@ -34,7 +34,14 @@ try {
         console.log(`Building WASM (no git info available, using ${versionTag})`);
     }
 
-    const outputBasename = `portable-glapd-${versionTag}`;
+    // Include the Emscripten version, too: The JS and WASM files only work together when they come
+    // from the same build, so switching compilers must not reuse the names of already cached files.
+    const emscriptenVersion = execSync('emcc -dumpversion', { stdio: ['ignore', 'pipe', 'inherit'] })
+        .toString()
+        .trim();
+    console.log(`Using Emscripten ${emscriptenVersion}`);
+
+    const outputBasename = `portable-glapd-${versionTag}-em${emscriptenVersion}`;
 
     // 2. Prepare Build Directory
     if (!fs.existsSync(buildDir)) fs.mkdirSync(buildDir, { recursive: true });
